@@ -9,6 +9,8 @@ on:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
@@ -19,7 +21,7 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
       - name: Ejecutar pruebas
-        run: pytest -q
+        run: python -m pytest -q
       - name: Validar Compose
         run: docker compose config
       - name: Construir imagen de API
