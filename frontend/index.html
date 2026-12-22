@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incubadora DevOps</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 4rem auto; padding: 0 1rem; color: #172554; }
+    .card { border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 16px #0001; }
+    .ok { color: #15803d; font-weight: bold; }
+    button { background: #f97316; color: white; border: 0; border-radius: 8px; padding: .7rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Incubadora DevOps</h1>
+  <div class="card">
+    <p>Aplicación desplegable con Docker, pruebas automáticas y CI/CD.</p>
+    <p id="status">Verificando API...</p>
+    <button onclick="checkApi()">Verificar nuevamente</button>
+  </div>
+  <script>
+    async function checkApi() {
+      const status = document.getElementById('status');
+      try {
+        const response = await fetch('http://localhost:8000/health');
+        const data = await response.json();
+        status.className = 'ok';
+        status.textContent = `API: ${data.estado}`;
+      } catch (error) {
+        status.textContent = 'API no disponible todavía';
+      }
+    }
+    checkApi();
+  </script>
+</body>
+</html>
